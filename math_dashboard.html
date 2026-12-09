@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>班级学情分析室 · 不排名，看见教学需要</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<style>
+:root{--ink:#263d48;--muted:#5b6e77;--green:#176b59;--line:#dbe5e5;--red:#b2483b;--amber:#986312}*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:var(--ink);font:18px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}button,input{font:inherit}button{background:#fff;color:var(--ink);border:1px solid #cad9d7;border-radius:11px;padding:9px 15px;cursor:pointer;font-weight:600}button:hover{background:#ecf5ef;border-color:var(--green)}button:focus-visible,summary:focus-visible{outline:3px solid #438cb5;outline-offset:3px}button:disabled{opacity:.65;cursor:wait}.shell{max-width:1460px;margin:auto;padding:24px 34px}header{display:flex;align-items:center;gap:15px;margin-bottom:19px}.logo{display:grid;place-items:center;flex-shrink:0;width:60px;height:60px;background:#ffdf79;border-radius:19px;font-size:30px}h1{font-size:32px;line-height:1.35;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:18px}.tag{margin-left:auto;color:var(--green);background:#e8f3ed;padding:8px 13px;border-radius:30px;white-space:nowrap;font-size:17px;font-weight:600}.import{border:2px dashed #a5bfb3;border-radius:17px;background:#fff;padding:17px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:13px}.import.dragover{background:#e8f3ed;border-color:var(--green)}.import-text{flex:1;min-width:260px}.import-text strong{font-size:21px}.import-text p{margin:3px 0 0;font-size:16px;color:var(--muted)}.import-actions{display:flex;flex-wrap:wrap;gap:9px}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#105442;color:white}.minor{font-size:16px}.status{font-size:17px;min-height:28px;margin-bottom:13px;color:var(--muted);overflow-wrap:anywhere}.status.error{color:#a33827;background:#fff0eb;padding:10px 14px;border-radius:10px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}.panel{border:1px solid var(--line);background:#fff;border-radius:19px;padding:21px;box-shadow:0 4px 18px #274b3810}h2{font-size:23px;line-height:1.4;margin:0 0 13px}.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8f3ed;color:var(--green);font-size:17px;margin-right:8px}.summary{display:flex;gap:12px;margin-bottom:13px}.metric{flex:1;padding:10px 14px;background:#f0f6f3;border-radius:11px}.metric strong{font-size:29px;line-height:1.3;color:var(--green);display:block}.metric span{font-size:16px;color:var(--muted)}.chart-label{display:flex;justify-content:space-between;font-size:16px;color:var(--muted);gap:10px}.legend{font-size:16px;color:var(--muted);margin:6px 0 9px}.legend .red{color:var(--red)}.legend .amber{color:var(--amber)}svg{display:block;width:100%;height:auto;overflow:visible}.takeaway{background:#fff9e4;border:1px solid #efdfa5;border-radius:11px;padding:12px 14px;font-size:18px;margin-top:13px}.takeaway strong{color:#785815}.note{font-size:16px;color:var(--muted);line-height:1.6;margin:10px 0 0}.squad{border:1px solid #d7e3e5;border-radius:13px;margin-bottom:11px;overflow:hidden;background:white}.squad summary{padding:13px 14px;cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center;list-style:none;font-size:20px}.squad summary::-webkit-details-marker{display:none}.squad summary::after{content:'＋';margin-left:auto;font-size:23px;color:var(--muted)}.squad[open] summary::after{content:'−'}.squad[open] summary{background:#eef5f9;border-bottom:1px solid var(--line)}.size{margin-left:auto;font-size:17px;white-space:nowrap;font-weight:500;color:var(--muted)}.squad summary::after{margin-left:0}.squad-body{padding:14px}.names{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 13px}.name{padding:3px 9px;background:#eef3f4;border-radius:7px;font-size:17px}.activity{padding:12px 14px;background:#f1f7fc;border-radius:10px;margin:10px 0;font-size:17px}.activity p{margin:5px 0}.activity strong{color:#285c7a}.questions{font-size:17px}.questions p{margin:6px 0}.answer{font-size:16px;color:var(--muted);margin-top:9px}.answer summary{padding:5px 0;font-size:16px;display:list-item;list-style:disclosure-closed;background:none!important;border:0!important}.answer summary::after{display:none}.answer p{margin:5px 0}.empty{min-height:355px;display:grid;place-content:center;text-align:center;color:var(--muted)}.empty .icon{font-size:49px;color:#ba9434;margin-bottom:10px}.empty h3{font-size:23px;margin:0 0 6px;color:var(--ink)}.empty p{max-width:390px;margin:0;font-size:18px}.rules{margin-top:13px;font-size:16px;color:var(--muted)}.rules>summary{cursor:pointer;font-size:16px}.rules p{margin:6px 0}.boundary{margin:15px 0 0;padding:12px 16px;border-radius:12px;background:#e8f3ed;color:#285d4e;font-size:17px}footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:16px;margin-top:16px}[hidden]{display:none!important}@media(max-width:1000px){.shell{padding:20px}.grid{grid-template-columns:1fr}.tag{display:none}.import{gap:12px}.empty{min-height:250px}}@media(max-width:550px){h1{font-size:26px}.panel{padding:16px}.shell{padding:14px}.import{padding:14px}.import-actions{width:100%}.import-actions button{font-size:16px}header p{font-size:16px}.logo{width:48px;height:48px}.squad summary{font-size:18px}.summary{gap:8px}footer{flex-direction:column}}@media(min-width:1001px) and (max-height:820px){.shell{padding-top:15px}header{margin-bottom:14px}.import{padding:12px 17px}.status{margin-bottom:9px}.panel{padding:17px}.squad summary{padding:10px 13px}.metric{padding:7px 12px}}
+.analysis-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;font-size:16px}.analysis-controls label{font-weight:600}.analysis-controls span{color:var(--muted)}select{font:inherit;padding:5px 9px;border:1px solid #bfd2cb;border-radius:8px;background:white;color:var(--ink)}.tabs{display:flex;gap:5px;padding:4px;background:#eef3f2;border-radius:12px;margin-bottom:14px}.tabs button{flex:1;font-size:17px;padding:8px 6px;border-color:transparent;background:transparent;white-space:nowrap}.tabs button[aria-selected=true]{background:#fff;color:var(--green);box-shadow:0 2px 5px #163c2312}.insight{border:1px solid #dde6e5;border-radius:12px;padding:13px 15px;margin-bottom:12px}.insight h3{font-size:20px;margin:0 0 8px;line-height:1.5}.insight p{font-size:17px;line-height:1.6;margin:6px 0}.evidence{color:#285c7a;background:#eef5fa;border-radius:8px;padding:9px 11px}.pill{display:inline-block;font-size:16px;color:var(--green);background:#e8f3ed;border-radius:6px;padding:2px 7px;margin-bottom:5px}.distribution{display:flex;gap:2px;height:12px;overflow:hidden;border-radius:6px;margin-top:10px}.distribution span{display:block;min-width:0}.dist-key{font-size:16px!important;color:var(--muted)}.roster{font-size:16px;margin-top:8px;color:var(--muted)}.roster summary{cursor:pointer}.roster .names{margin:8px 0}.overlap-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.overlap-cell{background:#f0f5f8;border-radius:10px;padding:10px 12px;font-size:16px}.overlap-cell strong{display:block;font-size:26px;color:#285c7a}.overlap-cell.focus{background:#fff3d5}.analysis-lead{font-size:18px;margin:0 0 12px}.calculation{font-size:16px;color:var(--muted);margin-top:10px}.priority-step{border-left:4px solid #47927b}.method-tag{font-size:16px;color:var(--muted);margin:0 0 10px}.analysis-table{font-size:16px;width:100%;border-collapse:collapse;margin-top:8px}.analysis-table th,.analysis-table td{text-align:left;padding:7px;border-bottom:1px solid #dce5e5}.analysis-table th{background:#f2f6f4}@media(max-width:550px){.tabs button{font-size:16px}.insight{padding:11px}.overlap-cell{padding:9px}.analysis-table{font-size:15px}}
+</style></head>
+<body><main class="shell">
+<header><div class="logo" aria-hidden="true">✦</div><div><h1>不排名的「班级学情分析室」</h1><p>小学三年级数学 · 把小测数据变成下一节课的行动</p></div><span class="tag">让数据说清教学需要</span></header>
+<section class="import" id="dropzone" aria-label="CSV 数据导入区"><div class="import-text"><strong>把小测 CSV 拖到这里</strong><p>只在本机解析，不上传学生数据。也可以直接使用虚构示例。</p></div><div class="import-actions"><button class="primary" id="loadSample">一键载入三年级(2)班示例小测数据</button><button id="chooseFile">选择 CSV</button><button class="minor" id="download">下载测试 CSV</button></div><input id="file" type="file" accept=".csv,text/csv" hidden></section>
+<div class="status" id="status" role="status" aria-live="polite">准备好了：载入一张表，就能看见班级需要什么帮助。</div>
+<div class="grid">
+<section class="panel"><h2><span class="step">1</span>先看：全班哪里需要再练一练</h2><div id="chartEmpty" class="empty"><div class="icon" aria-hidden="true">▤</div><h3>先找教学的着力点</h3><p>不看谁是第一名，<br>先看哪个知识点需要换一种方式教。</p></div><div id="chartResult" hidden><div class="summary"><div class="metric"><strong id="studentCount"></strong><span>本次有效学生人数</span></div><div class="metric"><strong id="focusCount">—</strong><span>存在需关注学生的考点</span></div></div><div class="chart-label"><span>班级考点得分率（本次掌握线索）</span><span>0—100%</span></div><div class="legend"><span class="red">■ 相对最低</span>　<span class="amber">■ 相对次低</span>　其余为绿色</div><svg id="chart" viewBox="0 0 580 300" role="img" aria-labelledby="chartTitle chartDescription"><title id="chartTitle">班级五个考点得分率</title><desc id="chartDescription"></desc></svg><div class="takeaway" id="takeaway"></div><p class="note">相对较低不等于不达标。得分率＝该考点全班得分之和 ÷（人数 × 该考点满分）。同率按表中考点顺序决定本轮先后。</p></div></section>
+<section class="panel"><h2><span class="step">2</span>这张表，告诉了老师什么？</h2><div class="empty" id="analysisEmpty"><div class="icon" aria-hidden="true">◉</div><h3>从平均分，走向教学判断</h3><p>有多少孩子需要帮助？困难会不会同时出现？先帮全班，还是先帮一小组？</p></div><div id="analysisResult" hidden><div class="analysis-controls"><label for="attentionLine">本次关注线</label><select id="attentionLine"><option value="0.6">60% 得分率</option><option value="0.7" selected>70% 得分率</option><option value="0.8">80% 得分率</option></select><span>低于此线，纳入观察</span></div><div class="tabs" role="tablist" aria-label="教学分析视角"><button role="tab" id="tab-common" aria-controls="view-common" aria-selected="true" tabindex="0">班级共性</button><button role="tab" id="tab-overlap" aria-controls="view-overlap" aria-selected="false" tabindex="-1">组合困难</button><button role="tab" id="tab-priority" aria-controls="view-priority" aria-selected="false" tabindex="-1">教学优先级</button></div><section id="view-common" role="tabpanel" aria-labelledby="tab-common" tabindex="0"></section><section id="view-overlap" role="tabpanel" aria-labelledby="tab-overlap" tabindex="0" hidden></section><section id="view-priority" role="tabpanel" aria-labelledby="tab-priority" tabindex="0" hidden></section><details class="rules"><summary>分析依据与导入格式</summary><p>关注线是本次演示的可调观察阈值，并非课程达标标准。某考点低于关注线的人数达到全班一半时，提示全班共同复习；不足一半时提示小组辅导。少于 5 名学生时，优先逐人核对，不推广成全班结论。</p><p>教学优先级先按需关注人数、再按低于 50% 得分率的人数、最后按班级得分率排列。组合分析只统计两个优先考点的同时薄弱现象，不推断原因。</p><p>CSV：学生姓名 + 指定 5 个考点，列名需写明满分，例如“（满分20）”。支持数字或“得分/满分”，UTF-8 或 GB18030 编码。空分数、超满分、格式错误会整份拒绝，保留上一次结果。</p></details></div></section>
+</div><div class="boundary">分析边界：得分能提示薄弱现象，不能直接断定错因或因果关系。教学判断仍需结合题目质量、答题过程与课堂观察。</div>
+<footer><span>不计算个人总分，不展示个人排名。名单只用于教师后续观察。</span><span>离线计算与规则分析 · 无 API · 示例姓名与分数均为虚构</span></footer>
+</main>
+<script>
+'use strict';
+const SAMPLE_CSV="学生姓名,退位减法计算（满分20）,长度与质量单位换算（满分20）,审题圈画关键词（满分20）,长方形周长理解（满分20）,两步生活应用题（满分20）\r\n林小禾,18,8,14,17,16\r\n陈知夏,17,10,15,16,15\r\n黄乐言,19,9,16,18,16\r\n李星然,16,11,14,16,14\r\n周小满,18,8,13,17,15\r\n吴晨曦,17,12,15,15,14\r\n郑安宁,19,10,14,18,16\r\n梁沐阳,16,9,13,16,14\r\n何可欣,18,13,8,17,14\r\n罗一诺,17,15,10,16,15\r\n许思齐,19,14,9,18,16\r\n苏向阳,16,13,11,15,14\r\n唐子悦,18,16,8,17,15\r\n谢雨桐,17,15,12,16,14\r\n邓明轩,19,14,10,18,17\r\n彭书言,16,12,9,16,13\r\n曾小溪,18,8,9,17,14\r\n肖予安,17,11,10,15,13\r\n叶嘉树,18,15,16,17,16\r\n宋念初,20,18,17,19,18\r\n江可乐,19,16,15,18,17\r\n方若晴,18,14,16,17,16\r\n蔡梓涵,17,17,14,16,15\r\n冯亦辰,19,16,18,18,17\r\n卢晓星,18,15,17,17,16\r\n陆子墨,20,19,18,19,18\r\n";
+const TOPICS=['退位减法计算','长度与质量单位换算','审题圈画关键词','长方形周长理解','两步生活应用题'];
+const $=id=>document.getElementById(id);let importVersion=0,currentData=null,currentLabel='',activeView='common',attentionLine=.7;
+function parseCSV(text){
+ text=text.replace(/^\uFEFF/,'');if(text.length>1000000)throw Error('文件内容过大，请控制在 1 MB 文本以内。');
+ const rows=[];let row=[],field='',quoted=false,closed=false;
+ function cell(){row.push(field.trim());field='';closed=false;}
+ function line(){cell();if(row.some(x=>x!==''))rows.push(row);row=[];}
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+  if(c===','){cell();continue;}
+  if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;line();continue;}
+  if(c==='"'){if(field.trim()!==''||closed)throw Error('CSV 引号位置不正确，请检查文件格式。');field='';quoted=true;continue;}
+  if(closed){if(!/\s/.test(c))throw Error('CSV 引号结束后只能接逗号或换行。');continue;}
+  field+=c;
+ }
+ if(quoted)throw Error('CSV 有未闭合的引号。');line();return rows;
+}
+function parseDataset(text){
+ const rows=parseCSV(text);if(rows.length<2)throw Error('没有找到学生数据，请保留表头和至少一行得分。');
+ if(rows.length>5001)throw Error('本轻量看板最多处理 5000 名学生，请拆分文件。');
+ const headers=rows[0];if(headers.length!==6||!['学生姓名','姓名'].includes(headers[0]))throw Error('表头应为“学生姓名”与指定的 5 个考点，共 6 列。可先下载测试 CSV 查看格式。');
+ const columns=TOPICS.map(topic=>{const j=headers.findIndex((h,i)=>i>0&&h.replace(/[（(].*$/,'').trim()===topic);if(j<0)throw Error('缺少考点列：'+topic);const m=headers[j].match(/[（(]\s*(?:满分\s*)?(\d+(?:\.\d+)?)\s*(?:分)?\s*[）)]\s*$/);if(!m||(!Number.isFinite(Number(m[1]))||!(Number(m[1])>0)))throw Error(topic+' 的表头需要写明正数满分，例如“（满分20）”。');return {name:topic,index:j,max:Number(m[1])};});
+ const students=rows.slice(1).map((r,i)=>{if(r.length!==6)throw Error('第 '+(i+2)+' 行列数不正确，需要 6 列。');if(!r[0])throw Error('第 '+(i+2)+' 行缺少学生姓名。');const values=columns.map(c=>{const raw=r[c.index];const m=raw.match(/^(\d+(?:\.\d+)?)\s*(?:\/\s*(\d+(?:\.\d+)?))?$/);if(!m)throw Error('第 '+(i+2)+' 行“'+c.name+'”不是有效得分，不能留空。');const v=Number(m[1]);if(!Number.isFinite(v)||v>c.max)throw Error('第 '+(i+2)+' 行“'+c.name+'”超过满分。');if(m[2]!==undefined&&Number(m[2])!==c.max)throw Error('第 '+(i+2)+' 行“'+c.name+'”的满分与表头不一致。');return v;});return {name:r[0],values,row:i+2};});
+ return {columns,students};
+}
+function analyze(data,threshold=attentionLine){
+ const n=data.students.length;
+ const stats=data.columns.map((c,i)=>{
+  const rates=data.students.map(s=>s.values[i]/c.max),sum=data.students.reduce((t,s)=>t+s.values[i],0);
+  return {i,rate:sum/(n*c.max),low:data.students.filter((s,j)=>rates[j]<threshold),severe:rates.filter(r=>r<.5).length,middle:rates.filter(r=>r>=.5&&r<threshold).length,ready:rates.filter(r=>r>=threshold).length};
+ });
+ const rates=stats.map(s=>s.rate),priority=stats.slice().sort((a,b)=>a.rate-b.rate||a.i-b.i).slice(0,2).map(s=>s.i);
+ const teaching=stats.filter(s=>s.low.length>0).sort((a,b)=>b.low.length-a.low.length||b.severe-a.severe||a.rate-b.rate||a.i-b.i);
+ const pair=(teaching.length>=2?teaching.slice(0,2):[stats[priority[0]],stats[priority[1]]]).map(s=>s.i);
+ const buckets=[[],[],[],[]];
+ data.students.forEach(s=>{const a=s.values[pair[0]]/data.columns[pair[0]].max<threshold,b=s.values[pair[1]]/data.columns[pair[1]].max<threshold;buckets[a&&b?0:a?1:b?2:3].push(s);});
+ return {n,stats,rates,priority,teaching,pair,buckets,threshold};
+}
+function el(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
+function svgEl(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e;}
+function chart(data,a){
+ const svg=$('chart');svg.replaceChildren();svg.append(svgEl('title',{id:'chartTitle'},'班级五个考点得分率'),svgEl('desc',{id:'chartDescription'},data.columns.map((c,i)=>c.name+' '+(a.rates[i]*100).toFixed(1)+'%').join('；')));
+ for(let i=0;i<5;i++){const y=24+i*57,rate=a.rates[i],rank=a.priority.indexOf(i),color=rank===0?'#b2483b':rank===1?'#b27b1d':'#32816c';svg.append(svgEl('text',{x:0,y:y,'font-size':18,fill:'#263d48'},data.columns[i].name),svgEl('rect',{x:0,y:y+10,width:480,height:14,rx:7,fill:'#edf2f1'}),svgEl('rect',{x:0,y:y+10,width:480*rate,height:14,rx:7,fill:color}),svgEl('text',{x:575,y:y+23,'text-anchor':'end','font-size':21,'font-weight':600,fill:color},(rate*100).toFixed(1)+'%'));}
+}
+function pct(n,total){return (n/total*100).toFixed(1)+'%';}
+function route(stat,n){return !stat.low.length?'保持观察':n<5?'先逐人核对':stat.low.length*2>=n?'全班共同复习':'小组针对辅导';}
+function roster(members,title){const box=el('details',undefined,'roster');box.append(el('summary',title+' · '+members.length+' 人（查看名单）'));const names=el('div',undefined,'names');members.forEach(s=>names.append(el('span',s.name,'name')));if(!members.length)names.append(el('span','本次无人','note'));box.append(names);return box;}
+function showView(key,focus=false){activeView=key;for(const k of ['common','overlap','priority']){$('tab-'+k).setAttribute('aria-selected',String(k===key));$('tab-'+k).setAttribute('tabindex',k===key?'0':'-1');$('view-'+k).hidden=k!==key;}if(focus)$('tab-'+key).focus();}
+function renderCommon(data,a){
+ const root=$('view-common');root.replaceChildren();
+ root.append(el('p',a.teaching.length?'平均分之外，再看薄弱现象覆盖了多少孩子。':'本次五个考点均无人低于关注线，无需为了分组而寻找“薄弱学生”。','analysis-lead'));
+ const focus=a.teaching.length?a.teaching.slice(0,2):a.priority.map(i=>a.stats[i]);
+ focus.forEach(s=>{
+  const card=el('article',undefined,'insight');card.append(el('span',route(s,a.n),'pill'),el('h3',data.columns[s.i].name));
+  card.append(el('p','班级得分率 '+pct(s.rate,1)+'；低于 '+(a.threshold*100)+'% 关注线：'+s.low.length+' / '+a.n+' 人（'+pct(s.low.length,a.n)+'）。','evidence'));
+  let reading=!s.low.length?'相对得分率较低，也不代表本次需要补救。':a.n<5?'样本不足 5 人，先核对每份作答，不据此推广为全班结论。':s.low.length*2>=a.n?'至少一半学生低于关注线，可以先共同回顾概念，再观察差异。':'需关注者少于全班一半，可先对这部分学生做针对性观察与辅导。';
+  card.append(el('p',reading));
+  const strip=el('div',undefined,'distribution');for(const [count,color] of [[s.severe,'#b9685b'],[s.middle,'#d6ac51'],[s.ready,'#6fa492']]){const bar=el('span');bar.style.width=pct(count,a.n);bar.style.background=color;strip.append(bar);}card.append(strip,el('p','低于50%：'+s.severe+'人 · 50%至关注线以下：'+s.middle+'人 · 达到关注线：'+s.ready+'人','dist-key'),roster(s.low,'需进一步观察'));
+  root.append(card);
+ });
+ const all=el('details',undefined,'rules');all.append(el('summary','查看全部五个考点的分析依据'));const table=el('table',undefined,'analysis-table'),head=el('tr');['考点','班级得分率','线下人数'].forEach(t=>head.append(el('th',t)));table.append(head);a.stats.forEach(s=>{const row=el('tr');[data.columns[s.i].name,pct(s.rate,1),s.low.length+' / '+a.n].forEach(t=>row.append(el('td',t)));table.append(row);});all.append(table);root.append(all);
+}
+function renderOverlap(data,a){
+ const root=$('view-overlap');root.replaceChildren();const [i,j]=a.pair,[both,onlyA,onlyB,neither]=a.buckets;
+ root.append(el('p','同时观察：'+data.columns[i].name+' × '+data.columns[j].name,'analysis-lead'));
+ const card=el('article',undefined,'insight');card.append(el('h3',both.length?'有 '+both.length+' 名学生在这两项上同时需要关注':'两项薄弱现象没有同时出现在同一名学生身上'));
+ card.append(el('p','同时低于关注线：'+both.length+' / '+a.n+' 人（'+pct(both.length,a.n)+'）。这反映共同出现的现象，不证明一个困难造成另一个困难。','evidence'));
+ const grid=el('div',undefined,'overlap-grid');const groups=[['两项都需关注',both],['仅第一项需关注',onlyA],['仅第二项需关注',onlyB],['两项均达到关注线',neither]];
+ groups.forEach(([label,members],k)=>{const cell=el('div',undefined,'overlap-cell'+(k===0?' focus':''));cell.append(el('span',label),el('strong',members.length+' 人'));grid.append(cell);});card.append(grid);
+ if(both.length)card.append(el('p','下一步先对照这 '+both.length+' 份答题过程：两项是否真的遇到同一种困难？不要直接给孩子贴“综合能力差”的标签。'));
+ else if(onlyA.length||onlyB.length)card.append(el('p','这两类需要来自不同学生。分别安排观察，比把所有人放进同一个补救组更有针对性。'));
+ else card.append(el('p','本轮两项均无人低于关注线，继续观察迁移表现即可。'));
+ groups.forEach(([label,members])=>card.append(roster(members,label)));root.append(card);
+ root.append(el('p','第一项＝'+data.columns[i].name+'；第二项＝'+data.columns[j].name+'。名单沿用原表顺序，四类互不重叠且覆盖全班。','calculation'));
+}
+function renderPriorities(data,a){
+ const root=$('view-priority');root.replaceChildren();
+ if(!a.teaching.length){const card=el('article',undefined,'insight priority-step');card.append(el('h3','本次不建议安排统一补救'),el('p','按当前 '+(a.threshold*100)+'% 关注线，五个考点均无人在线下。可以保持正常教学，并用课堂解释和作答过程继续观察。','evidence'));root.append(card);return;}
+ root.append(el('p','先看影响人数，再看困难程度；以下是待教师核实的行动建议。','analysis-lead'));
+ a.teaching.slice(0,2).forEach((s,k)=>{
+  const card=el('article',undefined,'insight priority-step');card.append(el('span','第 '+(k+1)+' 优先 · '+route(s,a.n),'pill'),el('h3',data.columns[s.i].name),el('p','依据：'+s.low.length+' / '+a.n+' 人低于关注线；其中 '+s.severe+' 人得分率低于 50%；班级得分率 '+pct(s.rate,1)+'。','evidence'));
+  card.append(el('p',a.n<5?'先逐人看作答、听解释，再决定是否需要共同讲解。':s.low.length*2>=a.n?'先用全班共同讲解澄清关键概念，再对仍有困难的学生做小组辅导。':'先请这 '+s.low.length+' 名学生解释解题过程，按核实后的具体困难安排小组辅导。'));
+  card.append(el('p','重新观察：用同一考点的新情境检查能否独立解释方法；不要只比较总分。','note'),roster(s.low,'建议先观察的学生'));root.append(card);
+ });
+ if(a.teaching.length>2)root.append(el('p','另有 '+(a.teaching.length-2)+' 个考点存在关注线下学生，可在“班级共性”中查看全部依据。此处仅展示前两项，方便确定先后。','note'));
+}
+function render(data,label){
+ const a=analyze(data);currentData=data;currentLabel=label;
+ $('studentCount').textContent=data.students.length+' 人';$('focusCount').textContent=a.teaching.length+' 个';chart(data,a);
+ $('takeaway').replaceChildren();
+ if(a.teaching.length){$('takeaway').append(el('strong','从覆盖人数看，优先关注：'));a.teaching.slice(0,2).forEach(s=>$('takeaway').append(el('div',data.columns[s.i].name+' · '+s.low.length+' / '+a.n+' 人低于关注线')));}
+ else $('takeaway').append(el('strong','当前关注线下无人'),el('div','相对最低也不等于需要补救，继续观察即可。'));
+ renderCommon(data,a);renderOverlap(data,a);renderPriorities(data,a);showView(activeView);
+ $('chartEmpty').hidden=true;$('analysisEmpty').hidden=true;$('chartResult').hidden=false;$('analysisResult').hidden=false;
+ $('status').className='status';$('status').textContent='已载入 '+label+' · '+data.students.length+' 名学生 · 按 '+(a.threshold*100)+'% 关注线实时分析'+(label.includes('示例')?'（全部为虚构数据）':'');
+}
+function showError(error){$('status').className='status error';$('status').textContent='导入未完成：'+error.message+(currentData?' 上一次成功导入的图表与分组保持不变。':' 请检查后重新导入。');}
+async function importFile(file){const version=++importVersion;try{if(!/\.csv$/i.test(file.name))throw Error('请选择 .csv 文件。');if(file.size>500000)throw Error('文件请控制在 500 KB 以内。');const buffer=await file.arrayBuffer();if(version!==importVersion)return;let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(buffer);}catch{text=new TextDecoder('gb18030',{fatal:true}).decode(buffer);}const data=parseDataset(text);if(version!==importVersion)return;render(data,file.name);}catch(e){if(version===importVersion)showError(e);}}
+for(const key of ['common','overlap','priority']){
+ $('tab-'+key).addEventListener('click',()=>showView(key));
+ $('tab-'+key).addEventListener('keydown',e=>{const keys=['common','overlap','priority'];let index=keys.indexOf(key);if(e.key==='ArrowRight')index=(index+1)%3;else if(e.key==='ArrowLeft')index=(index+2)%3;else if(e.key==='Home')index=0;else if(e.key==='End')index=2;else return;e.preventDefault();showView(keys[index],true);});
+}
+$('attentionLine').addEventListener('change',e=>{const value=Number(e.target.value);if([.6,.7,.8].includes(value)){attentionLine=value;if(currentData)render(currentData,currentLabel);}});
+$('loadSample').addEventListener('click',()=>{importVersion++;try{render(parseDataset(SAMPLE_CSV),'三年级(2)班示例小测数据');}catch(e){showError(e);}});
+$('chooseFile').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',e=>{const file=e.target.files[0];if(file)importFile(file);e.target.value='';});
+let dragDepth=0;const drop=$('dropzone');drop.addEventListener('dragenter',e=>{e.preventDefault();dragDepth++;drop.classList.add('dragover');});drop.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';});drop.addEventListener('dragleave',e=>{e.preventDefault();if(--dragDepth<=0){dragDepth=0;drop.classList.remove('dragover');}});drop.addEventListener('drop',e=>{e.preventDefault();dragDepth=0;drop.classList.remove('dragover');const files=e.dataTransfer.files;if(files.length!==1){importVersion++;showError(Error('每次请只拖入一个 CSV 文件。'));return;}importFile(files[0]);});
+// Prevent a file dropped outside the box from replacing the demo page.
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
+$('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob(['\ufeff'+SAMPLE_CSV],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='三年级2班数学单元小测得分表.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+</script></body></html>
