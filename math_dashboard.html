@@ -9,7 +9,7 @@
 </style></head>
 <body><main class="shell">
 <header><div class="logo" aria-hidden="true">✦</div><div><h1>班级学情分析室</h1></div><button id="openHelp" style="margin-left:auto">分析说明</button></header>
-<section class="import" id="dropzone" aria-label="CSV 数据导入区"><div class="import-text"><strong>把小测 CSV 拖到这里</strong></div><div class="import-actions"><button class="primary" id="loadSample">一键载入三年级(2)班示例小测数据</button><button id="chooseFile">选择 CSV</button><button class="minor" id="download">下载测试 CSV</button></div><input id="file" type="file" accept=".csv,text/csv" hidden></section>
+<section class="import" id="dropzone" aria-label="CSV 数据导入区"><div class="import-text"><strong>把小测 CSV 拖到这里</strong></div><div class="import-actions"><button class="primary" id="loadSample">一键载入三年级示例小测数据</button><button id="chooseFile">选择 CSV</button><button class="minor" id="download">下载测试 CSV</button></div><input id="file" type="file" accept=".csv,text/csv" hidden></section>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="grid">
 <section class="panel"><h2><span class="step">1</span>先看：全班哪里需要再练一练</h2><div id="chartEmpty" class="empty"><div class="icon" aria-hidden="true">▤</div><h3>先找教学的着力点</h3></div><div id="chartResult" hidden><div class="summary"><div class="metric"><strong id="studentCount"></strong><span>本次有效学生人数</span></div><div class="metric"><strong id="focusCount">—</strong><span>存在需关注学生的考点</span></div></div><div class="chart-label"><span>班级考点得分率（本次掌握线索）</span><span>0—100%</span></div><div class="legend"><span class="red">■ 相对最低</span>　<span class="amber">■ 相对次低</span>　其余为绿色</div><svg id="chart" viewBox="0 0 580 300" role="img" aria-labelledby="chartTitle chartDescription"><title id="chartTitle">班级五个考点得分率</title><desc id="chartDescription"></desc></svg><div class="takeaway" id="takeaway"></div></div></section>
@@ -125,7 +125,7 @@ for(const key of ['common','overlap','priority']){
 }
 $('attentionLine').addEventListener('change',e=>{const value=Number(e.target.value);if([.6,.7,.8].includes(value)){attentionLine=value;if(currentData)render(currentData,currentLabel);}});
 $('openHelp').addEventListener('click',()=>$('help').showModal());$('closeHelp').addEventListener('click',()=>$('help').close());
-$('loadSample').addEventListener('click',()=>{importVersion++;try{render(parseDataset(SAMPLE_CSV),'三年级(2)班示例小测数据');}catch(e){showError(e);}});
+$('loadSample').addEventListener('click',()=>{importVersion++;try{render(parseDataset(SAMPLE_CSV),'三年级示例小测数据');}catch(e){showError(e);}});
 $('chooseFile').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',e=>{const file=e.target.files[0];if(file)importFile(file);e.target.value='';});
 let dragDepth=0;const drop=$('dropzone');drop.addEventListener('dragenter',e=>{e.preventDefault();dragDepth++;drop.classList.add('dragover');});drop.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';});drop.addEventListener('dragleave',e=>{e.preventDefault();if(--dragDepth<=0){dragDepth=0;drop.classList.remove('dragover');}});drop.addEventListener('drop',e=>{e.preventDefault();dragDepth=0;drop.classList.remove('dragover');const files=e.dataTransfer.files;if(files.length!==1){importVersion++;showError(Error('每次请只拖入一个 CSV 文件。'));return;}importFile(files[0]);});
 // Prevent a file dropped outside the box from replacing the demo page.
